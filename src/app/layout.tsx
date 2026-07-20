@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ShikshaPath - Digital Learning for Rural India",
+  title: "aakash.app - Digital Learning for Rural India",
   description: "A digital learning platform for rural school students with AI tutoring, gamified quizzes, and multilingual support.",
 };
 

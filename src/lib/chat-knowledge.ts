@@ -80,9 +80,9 @@ export const CHAT_KNOWLEDGE: ChatEntry[] = [
   },
   {
     patterns: ['who are you', 'tumhara naam kya hai', 'your name', 'kaun ho'],
-    response: 'I am **ShikshaBot**, your AI tutor on the ShikshaPath platform! I can help you with Mathematics, Science, English, Hindi, and Social Studies. Ask me anything!',
-    responseHi: 'मैं **ShikshaBot** हूँ, ShikshaPath प्लेटफॉर्म पर आपका AI शिक्षक! मैं गणित, विज्ञान, अंग्रेज़ी, हिंदी और सामाजिक विज्ञान में आपकी मदद कर सकता हूँ। कुछ भी पूछें!',
-    responsePa: 'ਮੈਂ **ShikshaBot** ਹਾਂ, ShikshaPath ਪਲੇਟਫਾਰਮ ਤੇ ਤੁਹਾਡਾ AI ਅਧਿਆਪਕ! ਮੈਂ ਗਣਿਤ, ਵਿਗਿਆਨ, ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਸਮਾਜਿਕ ਵਿਗਿਆਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਕੁਝ ਵੀ ਪੁੱਛੋ!',
+    response: 'I am **AakashBot**, your AI tutor on the aakash.app platform! I can help you with Mathematics, Science, English, Hindi, and Social Studies. Ask me anything!',
+    responseHi: 'मैं **AakashBot** हूँ, aakash.app प्लेटफॉर्म पर आपका AI शिक्षक! मैं गणित, विज्ञान, अंग्रेज़ी, हिंदी और सामाजिक विज्ञान में आपकी मदद कर सकता हूँ। कुछ भी पूछें!',
+    responsePa: 'ਮੈਂ **AakashBot** ਹਾਂ, aakash.app ਪਲੇਟਫਾਰਮ ਤੇ ਤੁਹਾਡਾ AI ਅਧਿਆਪਕ! ਮੈਂ ਗਣਿਤ, ਵਿਗਿਆਨ, ਅੰਗਰੇਜ਼ੀ, ਹਿੰਦੀ ਅਤੇ ਸਮਾਜਿਕ ਵਿਗਿਆਨ ਵਿੱਚ ਤੁਹਾਡੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ। ਕੁਝ ਵੀ ਪੁੱਛੋ!',
   },
 ];
 

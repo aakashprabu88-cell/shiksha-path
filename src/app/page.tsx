@@ -6,7 +6,7 @@ export default function LandingPage() {
       <nav className="flex items-center justify-between px-6 py-4 max-w-7xl mx-auto">
         <div className="flex items-center gap-2">
           <span className="text-2xl">📚</span>
-          <span className="text-xl font-bold text-blue-700">ShikshaPath</span>
+          <span className="text-xl font-bold text-blue-700">aakash.app</span>
         </div>
         <div className="flex gap-3">
           <Link href="/login" className="px-4 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 rounded-lg transition">Login</Link>
@@ -26,7 +26,7 @@ export default function LandingPage() {
             </span>
           </h1>
           <p className="text-xl text-gray-600 mb-10 leading-relaxed">
-            ShikshaPath brings AI-powered tutoring, gamified learning, and multilingual support 
+            aakash.app brings AI-powered tutoring, gamified learning, and multilingual support 
             to rural schools. Works on low-end devices, supports Hindi, Punjabi, and English.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

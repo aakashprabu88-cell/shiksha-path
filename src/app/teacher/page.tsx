@@ -46,7 +46,7 @@ export default function TeacherDashboard() {
           <div className="flex items-center gap-4">
             <Link href="/" className="flex items-center gap-2">
               <span className="text-xl">📚</span>
-              <span className="font-bold text-blue-700">ShikshaPath</span>
+              <span className="font-bold text-blue-700">aakash.app</span>
             </Link>
             <span className="text-sm text-gray-400">|</span>
             <span className="text-sm font-medium text-gray-600">Teacher Dashboard</span>

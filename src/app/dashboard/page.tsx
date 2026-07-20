@@ -46,7 +46,7 @@ export default function DashboardPage() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/dashboard" className="flex items-center gap-2">
             <span className="text-xl">📚</span>
-            <span className="font-bold text-blue-700">ShikshaPath</span>
+            <span className="font-bold text-blue-700">aakash.app</span>
           </Link>
           <div className="flex items-center gap-4">
             <Link href="/chat" className="flex items-center gap-1.5 text-sm text-gray-600 hover:text-blue-600 transition">

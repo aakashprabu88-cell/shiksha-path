@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     const response = NextResponse.json({
       user: { id: user.id, email: user.email, name: user.name, role: user.role, xp: user.xp, level: user.level, streak: user.streak },
     });
-    response.cookies.set('shiksha_token', token, {
+    response.cookies.set('aakash_token', token, {
       httpOnly: true,
       secure: true,
       sameSite: 'lax',

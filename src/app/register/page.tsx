@@ -36,7 +36,7 @@ export default function RegisterPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-green-50 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link href="/" className="text-3xl font-bold text-blue-700">📚 ShikshaPath</Link>
+          <Link href="/" className="text-3xl font-bold text-blue-700">📚 aakash.app</Link>
           <p className="text-gray-500 mt-2">Create your account to start learning.</p>
         </div>
         <form onSubmit={handleSubmit} className="bg-white p-8 rounded-2xl shadow-sm border border-gray-100">

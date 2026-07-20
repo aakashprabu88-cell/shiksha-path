@@ -30,7 +30,7 @@ export async function verifyToken(token: string): Promise<JWTPayload | null> {
 
 export async function getUser() {
   const cookieStore = await cookies();
-  const token = cookieStore.get('shiksha_token')?.value;
+  const token = cookieStore.get('aakash_token')?.value;
   if (!token) return null;
 
   const payload = await verifyToken(token);

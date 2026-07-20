@@ -73,7 +73,7 @@ export default function ChatPage() {
                 </div>
               )}
             </div>
-            <span className="font-bold text-blue-700 flex items-center gap-1.5"><Bot className="w-5 h-5" /> ShikshaBot</span>
+            <span className="font-bold text-blue-700 flex items-center gap-1.5"><Bot className="w-5 h-5" /> AakashBot</span>
           </div>
         </div>
       </nav>
@@ -82,7 +82,7 @@ export default function ChatPage() {
         {messages.length === 0 && (
           <div className="text-center py-12">
             <div className="text-5xl mb-4">🤖</div>
-            <h2 className="text-xl font-bold mb-2">Hello! I am ShikshaBot</h2>
+            <h2 className="text-xl font-bold mb-2">Hello! I am AakashBot</h2>
             <p className="text-gray-500 mb-6">Ask me anything about Mathematics, Science, English, Hindi or Social Studies!</p>
             <div className="flex flex-wrap gap-2 justify-center">
               {['What is photosynthesis?', 'Tell me about prime numbers', 'Explain Newton\'s laws', 'What are tenses?'].map(q => (

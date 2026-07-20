@@ -20,7 +20,7 @@ export async function POST(request: NextRequest) {
     });
     const token = await signToken({ id: user.id, email: user.email, name: user.name, role: user.role });
     const response = NextResponse.json({ user });
-    response.cookies.set('shiksha_token', token, {
+    response.cookies.set('aakash_token', token, {
       httpOnly: true,
       secure: true,
       sameSite: 'lax',
