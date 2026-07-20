@@ -1,0 +1,130 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  role      String   @default("STUDENT") // STUDENT or TEACHER
+  language  String   @default("en") // en, hi, pa
+  xp        Int      @default(0)
+  level     Int      @default(1)
+  streak    Int      @default(0)
+  lastActive DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  progress      UserProgress[]
+  quizAttempts  QuizAttempt[]
+  chatMessages  ChatMessage[]
+  badges        UserBadge[]
+}
+
+model Subject {
+  id      String  @id @default(cuid())
+  name    String
+  nameHi  String
+  namePa  String
+  icon    String
+  color   String
+  order   Int     @default(0)
+  lessons Lesson[]
+}
+
+model Lesson {
+  id          String  @id @default(cuid())
+  subjectId   String
+  subject     Subject @relation(fields: [subjectId], references: [id])
+  title       String
+  titleHi     String
+  titlePa     String
+  content     String
+  contentHi   String
+  contentPa   String
+  order       Int     @default(0)
+  duration    Int     @default(10) // minutes
+  xpReward    Int     @default(50)
+  quizzes     Quiz[]
+  progress    UserProgress[]
+}
+
+model Quiz {
+  id            String @id @default(cuid())
+  lessonId      String
+  lesson        Lesson @relation(fields: [lessonId], references: [id])
+  question      String
+  questionHi    String
+  questionPa    String
+  options       String // JSON array of options
+  correctAnswer Int
+  explanation   String
+  explanationHi String
+  explanationPa String
+  order         Int    @default(0)
+  attempts      QuizAttempt[]
+}
+
+model UserProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id])
+  completed   Boolean  @default(false)
+  score       Int      @default(0)
+  completedAt DateTime?
+  createdAt   DateTime @default(now())
+
+  @@unique([userId, lessonId])
+}
+
+model QuizAttempt {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id])
+  quizId         String
+  quiz           Quiz     @relation(fields: [quizId], references: [id])
+  selectedAnswer Int
+  correct        Boolean  @default(false)
+  xpEarned       Int      @default(0)
+  attemptedAt    DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  role      String // user or assistant
+  content   String
+  language  String   @default("en")
+  createdAt DateTime @default(now())
+}
+
+model Badge {
+  id          String      @id @default(cuid())
+  name        String
+  nameHi      String
+  namePa      String
+  description String
+  icon        String
+  requirement String // JSON - criteria
+  users       UserBadge[]
+}
+
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  badgeId   String
+  badge     Badge    @relation(fields: [badgeId], references: [id])
+  earnedAt  DateTime @default(now())
+
+  @@unique([userId, badgeId])
+}
