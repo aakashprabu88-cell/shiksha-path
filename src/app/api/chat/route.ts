@@ -35,3 +35,11 @@ export async function POST(request: NextRequest) {
   
   return NextResponse.json({ response });
 }
+
+export async function DELETE() {
+  const user = await getUser();
+  if (!user) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+
+  await prisma.chatMessage.deleteMany({ where: { userId: user.id } });
+  return NextResponse.json({ ok: true });
+}
