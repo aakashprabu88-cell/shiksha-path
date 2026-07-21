@@ -26,7 +26,7 @@ export default function LandingPage() {
             </span>
           </h1>
           <p className="text-xl text-gray-600 dark:text-gray-400 mb-10 leading-relaxed">
-            aakash.app brings AI-powered tutoring, gamified learning, and multilingual support
+            aakash.app brings AI-powered tutoring, gamified learning, free resources, and career guidance
             to rural schools. Works on low-end devices, supports Hindi, Punjabi, and English.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
@@ -42,8 +42,22 @@ export default function LandingPage() {
         <div className="mt-24 grid md:grid-cols-3 gap-8">
           {[
             { emoji: '🤖', title: 'AI Tutor', desc: 'Ask questions in Hindi, Punjabi or English and get instant explanations from our AI tutor.', color: 'bg-blue-100 dark:bg-blue-900/30' },
-            { emoji: '🎮', title: 'Gamified Learning', desc: 'Earn XP, unlock badges, and compete on leaderboards. Learning has never been this fun!', color: 'bg-green-100 dark:bg-green-900/30' },
+            { emoji: '🎮', title: 'Gamified Learning', desc: 'Earn XP, unlock badges, compete on leaderboards, and take daily quiz challenges. Learning has never been this fun!', color: 'bg-green-100 dark:bg-green-900/30' },
             { emoji: '📱', title: 'Works Offline', desc: 'Designed for low-bandwidth areas. Content loads fast on 2G networks and basic smartphones.', color: 'bg-purple-100 dark:bg-purple-900/30' },
+          ].map((f, i) => (
+            <div key={i} className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover transition-colors">
+              <div className={`w-12 h-12 ${f.color} rounded-xl flex items-center justify-center text-2xl mb-4`}>{f.emoji}</div>
+              <h3 className="text-lg font-semibold mb-2">{f.title}</h3>
+              <p className="text-gray-600 dark:text-gray-400">{f.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-16 grid md:grid-cols-3 gap-8">
+          {[
+            { emoji: '📖', title: 'Free Resources', desc: '30+ curated free learning resources from Khan Academy, NCERT, YouTube, PhET Simulations, and more. All direct links, no paywalls.', color: 'bg-amber-100 dark:bg-amber-900/30' },
+            { emoji: '💼', title: 'Career Opportunities', desc: 'Scholarships, internships, hackathons, and competitions curated for Indian students. Get email alerts before deadlines.', color: 'bg-rose-100 dark:bg-rose-900/30' },
+            { emoji: '📊', title: 'Progress Analytics', desc: 'Visual charts showing your learning journey — weekly activity, subject progress, quiz scores, and personalized weak area recommendations.', color: 'bg-cyan-100 dark:bg-cyan-900/30' },
           ].map((f, i) => (
             <div key={i} className="bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 card-hover transition-colors">
               <div className={`w-12 h-12 ${f.color} rounded-xl flex items-center justify-center text-2xl mb-4`}>{f.emoji}</div>
@@ -63,7 +77,26 @@ export default function LandingPage() {
           </div>
         </div>
 
-        <div className="mt-16 text-center text-gray-500 dark:text-gray-500 text-sm">
+        <div className="mt-20 text-center">
+          <h2 className="text-2xl font-bold mb-3 text-gray-900 dark:text-gray-100">How It Works</h2>
+          <p className="text-gray-500 dark:text-gray-400 mb-8">Three simple steps to start learning</p>
+          <div className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+            {[
+              { step: '1', title: 'Create Account', desc: 'Sign up free in 30 seconds. Choose your language and subjects.', icon: '📝' },
+              { step: '2', title: 'Learn & Practice', desc: 'Study lessons, take AI-powered quizzes, and chat with AakashBot.', icon: '🧠' },
+              { step: '3', title: 'Grow & Earn', desc: 'Earn XP, unlock badges, climb the leaderboard, and find opportunities.', icon: '🚀' },
+            ].map((s, i) => (
+              <div key={i} className="relative bg-white dark:bg-gray-900 p-6 rounded-2xl border border-gray-100 dark:border-gray-800 text-center card-hover transition-colors">
+                <div className="text-3xl mb-3">{s.icon}</div>
+                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold mx-auto mb-3">{s.step}</div>
+                <h3 className="font-semibold mb-1">{s.title}</h3>
+                <p className="text-sm text-gray-500 dark:text-gray-400">{s.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="mt-20 text-center text-gray-500 dark:text-gray-500 text-sm">
           <p>Smart India Hackathon 2025 — PS SIH25019</p>
           <p className="mt-1">Government of Punjab — Digital Learning Platform for Rural School Students</p>
         </div>

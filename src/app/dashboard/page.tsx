@@ -2,14 +2,14 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, Calculator, FlaskConical, Languages, Globe, Trophy, Flame, Star, Award, LogOut, MessageCircle, BarChart3, Moon, Sun, Library, Briefcase } from 'lucide-react';
+import { BookOpen, Calculator, FlaskConical, Languages, Globe, Trophy, Flame, Star, Award, LogOut, MessageCircle, BarChart3, Moon, Sun, Library, Briefcase, Zap, Medal } from 'lucide-react';
 
 const ICONS: Record<string, any> = { Calculator, FlaskConical, BookOpen, Languages, Globe };
 
 const LANG_LABELS: Record<string, Record<string, string>> = {
-  en: { dashboard: 'Dashboard', subjects: 'Subjects', lessons: 'Lessons', xp: 'XP', level: 'Level', streak: 'Day Streak', logout: 'Logout', chat: 'AI Tutor', leaderboard: 'Leaderboard', analytics: 'Analytics', resources: 'Resources', careers: 'Careers', welcome: 'Welcome back', darkMode: 'Dark Mode' },
-  hi: { dashboard: 'डैशबोर्ड', subjects: 'विषय', lessons: 'पाठ', xp: 'XP', level: 'स्तर', streak: 'दिन की लकीर', logout: 'लॉगआउट', chat: 'AI शिक्षक', leaderboard: 'लीडरबोर्ड', analytics: 'विश्लेषण', resources: 'संसाधन', careers: 'अवसर', welcome: 'वापस स्वागत है', darkMode: 'डार्क मोड' },
-  pa: { dashboard: 'ਡੈਸ਼ਬੋਰਡ', subjects: 'ਵਿਸ਼ੇ', lessons: 'ਪਾਠ', xp: 'XP', level: 'ਪੱਧਰ', streak: 'ਦਿਨ ਦੀ ਲਕੀਰ', logout: 'ਲੌਗਆਊਟ', chat: 'AI ਅਧਿਆਪਕ', leaderboard: 'ਲੀਡਰਬੋਰਡ', analytics: 'ਵਿਸ਼ਲੇਸ਼ਣ', resources: 'ਸਰੋਤ', careers: 'ਮੌਕੇ', welcome: 'ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ', darkMode: 'ਡਾਰਕ ਮੋਡ' },
+  en: { dashboard: 'Dashboard', subjects: 'Subjects', lessons: 'Lessons', xp: 'XP', level: 'Level', streak: 'Day Streak', logout: 'Logout', chat: 'AI Tutor', leaderboard: 'Leaderboard', analytics: 'Analytics', resources: 'Resources', careers: 'Careers', dailyChallenge: 'Daily Quiz', certificate: 'Certificate', welcome: 'Welcome back', darkMode: 'Dark Mode' },
+  hi: { dashboard: 'डैशबोर्ड', subjects: 'विषय', lessons: 'पाठ', xp: 'XP', level: 'स्तर', streak: 'दिन की लकीर', logout: 'लॉगआउट', chat: 'AI शिक्षक', leaderboard: 'लीडरबोर्ड', analytics: 'विश्लेषण', resources: 'संसाधन', careers: 'अवसर', dailyChallenge: 'दैनिक क्विज़', certificate: 'प्रमाणपत्र', welcome: 'वापस स्वागत है', darkMode: 'डार्क मोड' },
+  pa: { dashboard: 'ਡੈਸ਼ਬੋਰਡ', subjects: 'ਵਿਸ਼ੇ', lessons: 'ਪਾਠ', xp: 'XP', level: 'ਪੱਧਰ', streak: 'ਦਿਨ ਦੀ ਲਕੀਰ', logout: 'ਲੌਗਆਊਟ', chat: 'AI ਅਧਿਆਪਕ', leaderboard: 'ਲੀਡਰਬੋਰਡ', analytics: 'ਵਿਸ਼ਲੇਸ਼ਣ', resources: 'ਸਰੋਤ', careers: 'ਮੌਕੇ', dailyChallenge: 'ਰੋਜ਼ਾਨਾ ਕੁਇਜ਼', certificate: 'ਸਰਟੀਫਿਕੇਟ', welcome: 'ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ', darkMode: 'ਡਾਰਕ ਮੋਡ' },
 };
 
 export default function DashboardPage() {
@@ -70,8 +70,14 @@ export default function DashboardPage() {
             <Link href="/careers" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
               <Briefcase className="w-4 h-4" /> <span className="hidden sm:inline">{t.careers}</span>
             </Link>
+            <Link href="/daily-challenge" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+              <Zap className="w-4 h-4" /> <span className="hidden sm:inline">{t.dailyChallenge}</span>
+            </Link>
             <Link href="/leaderboard" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
               <Trophy className="w-4 h-4" /> <span className="hidden sm:inline">{t.leaderboard}</span>
+            </Link>
+            <Link href="/certificate" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+              <Medal className="w-4 h-4" /> <span className="hidden sm:inline">{t.certificate}</span>
             </Link>
             <button onClick={toggleDark} className="p-2 text-gray-500 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" title={t.darkMode} aria-label="Toggle dark mode">
               {dark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
