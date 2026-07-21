@@ -2,14 +2,14 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import { BookOpen, Calculator, FlaskConical, Languages, Globe, Trophy, Flame, Star, Award, LogOut, MessageCircle, BarChart3, Moon, Sun } from 'lucide-react';
+import { BookOpen, Calculator, FlaskConical, Languages, Globe, Trophy, Flame, Star, Award, LogOut, MessageCircle, BarChart3, Moon, Sun, Library, Briefcase } from 'lucide-react';
 
 const ICONS: Record<string, any> = { Calculator, FlaskConical, BookOpen, Languages, Globe };
 
 const LANG_LABELS: Record<string, Record<string, string>> = {
-  en: { dashboard: 'Dashboard', subjects: 'Subjects', lessons: 'Lessons', xp: 'XP', level: 'Level', streak: 'Day Streak', logout: 'Logout', chat: 'AI Tutor', leaderboard: 'Leaderboard', analytics: 'Analytics', welcome: 'Welcome back', darkMode: 'Dark Mode' },
-  hi: { dashboard: 'डैशबोर्ड', subjects: 'विषय', lessons: 'पाठ', xp: 'XP', level: 'स्तर', streak: 'दिन की लकीर', logout: 'लॉगआउट', chat: 'AI शिक्षक', leaderboard: 'लीडरबोर्ड', analytics: 'विश्लेषण', welcome: 'वापस स्वागत है', darkMode: 'डार्क मोड' },
-  pa: { dashboard: 'ਡੈਸ਼ਬੋਰਡ', subjects: 'ਵਿਸ਼ੇ', lessons: 'ਪਾਠ', xp: 'XP', level: 'ਪੱਧਰ', streak: 'ਦਿਨ ਦੀ ਲਕੀਰ', logout: 'ਲੌਗਆਊਟ', chat: 'AI ਅਧਿਆਪਕ', leaderboard: 'ਲੀਡਰਬੋਰਡ', analytics: 'ਵਿਸ਼ਲੇਸ਼ਣ', welcome: 'ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ', darkMode: 'ਡਾਰਕ ਮੋਡ' },
+  en: { dashboard: 'Dashboard', subjects: 'Subjects', lessons: 'Lessons', xp: 'XP', level: 'Level', streak: 'Day Streak', logout: 'Logout', chat: 'AI Tutor', leaderboard: 'Leaderboard', analytics: 'Analytics', resources: 'Resources', careers: 'Careers', welcome: 'Welcome back', darkMode: 'Dark Mode' },
+  hi: { dashboard: 'डैशबोर्ड', subjects: 'विषय', lessons: 'पाठ', xp: 'XP', level: 'स्तर', streak: 'दिन की लकीर', logout: 'लॉगआउट', chat: 'AI शिक्षक', leaderboard: 'लीडरबोर्ड', analytics: 'विश्लेषण', resources: 'संसाधन', careers: 'अवसर', welcome: 'वापस स्वागत है', darkMode: 'डार्क मोड' },
+  pa: { dashboard: 'ਡੈਸ਼ਬੋਰਡ', subjects: 'ਵਿਸ਼ੇ', lessons: 'ਪਾਠ', xp: 'XP', level: 'ਪੱਧਰ', streak: 'ਦਿਨ ਦੀ ਲਕੀਰ', logout: 'ਲੌਗਆਊਟ', chat: 'AI ਅਧਿਆਪਕ', leaderboard: 'ਲੀਡਰਬੋਰਡ', analytics: 'ਵਿਸ਼ਲੇਸ਼ਣ', resources: 'ਸਰੋਤ', careers: 'ਮੌਕੇ', welcome: 'ਵਾਪਸ ਜੀ ਆਇਆਂ ਨੂੰ', darkMode: 'ਡਾਰਕ ਮੋਡ' },
 };
 
 export default function DashboardPage() {
@@ -63,6 +63,12 @@ export default function DashboardPage() {
             </Link>
             <Link href="/analytics" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
               <BarChart3 className="w-4 h-4" /> <span className="hidden sm:inline">{t.analytics}</span>
+            </Link>
+            <Link href="/resources" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+              <Library className="w-4 h-4" /> <span className="hidden sm:inline">{t.resources}</span>
+            </Link>
+            <Link href="/careers" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
+              <Briefcase className="w-4 h-4" /> <span className="hidden sm:inline">{t.careers}</span>
             </Link>
             <Link href="/leaderboard" className="flex items-center gap-1.5 text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 transition">
               <Trophy className="w-4 h-4" /> <span className="hidden sm:inline">{t.leaderboard}</span>

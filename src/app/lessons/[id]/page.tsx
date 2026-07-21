@@ -2,8 +2,9 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, CheckCircle, BookOpen, Volume2, VolumeX, Type } from 'lucide-react';
+import { ArrowLeft, CheckCircle, BookOpen, Volume2, VolumeX, Type, ExternalLink } from 'lucide-react';
 import { SUBJECTS } from '@/lib/subjects-data';
+import { LEARNING_RESOURCES } from '@/lib/resources-data';
 
 export default function LessonPage() {
   const params = useParams();
@@ -113,6 +114,33 @@ export default function LessonPage() {
             Take Quiz →
           </Link>
         </div>
+
+        {(() => {
+          const relatedResources = LEARNING_RESOURCES.filter(r => r.subject === subject.id).slice(0, 3);
+          if (relatedResources.length === 0) return null;
+          return (
+            <div className="mt-8 bg-white dark:bg-gray-900 rounded-2xl border border-gray-100 dark:border-gray-800 p-6 transition-colors">
+              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2">
+                <BookOpen className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                {lang === 'hi' ? 'संबंधित संसाधन' : lang === 'pa' ? 'ਸੰਬੰਧਿਤ ਸਰੋਤ' : 'Related Free Resources'}
+              </h3>
+              <div className="space-y-3">
+                {relatedResources.map(resource => (
+                  <a key={resource.id} href={resource.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between p-3 rounded-xl bg-gray-50 dark:bg-gray-800 hover:bg-blue-50 dark:hover:bg-blue-900/20 transition group">
+                    <div>
+                      <p className="font-medium text-sm group-hover:text-blue-600 dark:group-hover:text-blue-400 transition">{lang === 'hi' ? resource.titleHi : lang === 'pa' ? resource.titlePa : resource.title}</p>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">{resource.platform} • {resource.free ? 'Free' : 'Paid'}</p>
+                    </div>
+                    <ExternalLink className="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition flex-shrink-0" />
+                  </a>
+                ))}
+              </div>
+              <Link href="/resources" className="mt-3 block text-center text-sm text-blue-600 dark:text-blue-400 hover:underline">
+                {lang === 'hi' ? 'सभी संसाधन देखें →' : lang === 'pa' ? 'ਸਾਰੇ ਸਰੋਤ ਵੇਖੋ →' : 'View all resources →'}
+              </Link>
+            </div>
+          );
+        })()}
       </main>
     </div>
   );
